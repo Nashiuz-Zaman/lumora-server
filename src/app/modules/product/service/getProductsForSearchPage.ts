@@ -2,7 +2,7 @@ import { decompressBase64UrlToObject } from "@utils/compression";
 import { getProducts } from "./getProducts";
 
 export const getProductsForSearchPage = async (
-  queryObj: Record<string, any>
+  queryObj: Record<string, any>,
 ) => {
   const { q, ...rest } = queryObj;
 

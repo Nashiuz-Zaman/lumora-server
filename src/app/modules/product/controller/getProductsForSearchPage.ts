@@ -24,5 +24,5 @@ export const getProductsForSearchPageController: RequestHandler = catchAsync(
 
     // If no data found, throw server error
     return throwInternalServerError();
-  }
+  },
 );

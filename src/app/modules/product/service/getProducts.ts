@@ -107,13 +107,16 @@ export const getProducts = async (queryObj: Record<string, any>) => {
     },
   ]);
 
-  const statsMap = reviewStats?.reduce((acc, stat) => {
-    acc[stat._id.toString()] = {
-      averageRating: Math.round((stat.averageRating ?? 0) * 10) / 10,
-      totalReviews: stat.totalReviews,
-    };
-    return acc;
-  }, {} as Record<string, { averageRating: number; totalReviews: number }>);
+  const statsMap = reviewStats?.reduce(
+    (acc, stat) => {
+      acc[stat._id.toString()] = {
+        averageRating: Math.round((stat.averageRating ?? 0) * 10) / 10,
+        totalReviews: stat.totalReviews,
+      };
+      return acc;
+    },
+    {} as Record<string, { averageRating: number; totalReviews: number }>,
+  );
 
   // Merge stats back into products
   const productsWithMinimalReviewStats =
