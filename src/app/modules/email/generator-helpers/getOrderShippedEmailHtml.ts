@@ -1,4 +1,5 @@
 // getOrderShippedEmailHtml.ts
+import { config } from "@config/env";
 import {
   getEmailWrapperStart,
   emailWrapperEnd,
@@ -63,7 +64,7 @@ export const getOrderShippedEmailHtml = (
         <tr>
           <td align="center" bgcolor="#10b981" style="border-radius:9999px;">
             <a
-              href="https://tracking.example.com/${shippingTrackingNumber}"
+              href="${config.prodClientURL}/track-order?id=${shippingTrackingNumber}"
               target="_blank"
               style="display:inline-block; padding:14px 32px; font-size:16px; font-weight:600; color:#ffffff; text-decoration:none; background-color:#10b981; border-radius:9999px;"
             >
