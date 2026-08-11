@@ -15,17 +15,13 @@ export const cleanCookie = (
     httpOnly = true,
     secure = true,
     sameSite = "none",
-    domain = process.env.NODE_ENV !== "production"
-      ? "localhost"
-      : "lumora-server.vercel.app",
     path = "/",
-  }: ICleanCookieOptions = {}
+  }: ICleanCookieOptions = {},
 ): void => {
   res.clearCookie(cookieName, {
     httpOnly,
     secure,
     sameSite,
-    domain,
     path,
   });
 
@@ -34,7 +30,6 @@ export const cleanCookie = (
     httpOnly,
     secure,
     sameSite,
-    domain,
     path,
   });
 };

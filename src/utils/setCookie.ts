@@ -20,9 +20,6 @@ export const setCookie = (
     httpOnly = true,
     secure = true,
     sameSite = "none",
-    // domain = process.env.NODE_ENV !== "production"
-    //   ? "localhost"
-    //   : "lumorashopserver.vercel.app",
     path = "/",
   }: ICookieOptions,
 ) => {
