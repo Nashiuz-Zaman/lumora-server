@@ -23,7 +23,7 @@ export const getOrderPlacedEmailHtml = (order: IOrder, year: number) => {
     .map((item) => {
       const variantSpecs = item.variant
         ? Object.entries(item.variant).filter(
-            ([key]) => !BASIC_VARIANT_KEYS.includes(key)
+            ([key]) => !BASIC_VARIANT_KEYS.includes(key),
           )
         : [];
 
@@ -39,7 +39,7 @@ export const getOrderPlacedEmailHtml = (order: IOrder, year: number) => {
                   <li style="font-size:12px;">
                     <span style="text-transform: capitalize;">${key}:</span> ${val}
                   </li>
-                `
+                `,
               )
               .join("")}
           </ul>

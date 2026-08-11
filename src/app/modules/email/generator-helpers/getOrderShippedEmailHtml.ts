@@ -62,7 +62,7 @@ export const getOrderShippedEmailHtml = (
         style="margin:35px auto 35px auto;"
       >
         <tr>
-          <td align="center" bgcolor="#10b981" style="border-radius:9999px;">
+          <td align="center" bgcolor="#ad46ff" style="border-radius:9999px;">
             <a
               href="${config.prodClientURL}/track-order?id=${orderId}"
               target="_blank"
