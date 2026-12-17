@@ -1,262 +1,254 @@
-# Lumora
+# Lumora Server
 
-A full modern eCommerce platform built with a **Next.js 15 + React 19** frontend and a **Node.js/Express + TypeScript + MongoDB** backend — powered by **Redux Toolkit**, **TailwindCSS 4**, **Firebase Authentication**, **Cloudinary**, **JWT auth**, **Nodemailer**, and **SSLCommerz payments**.
+Lumora Server is the backend API for the Lumora eCommerce platform. It provides
+authentication, customer and admin management, product catalog services,
+shopping carts, orders, payments, refunds, coupons, reviews, return requests,
+analytics, email delivery, image uploads, and PDF generation.
 
-Jump to: [Features](#-features) | [Client Setup](#client-how-to-run) |
-[Server Setup](#server-how-to-run) | [Notes](#-notes)
+This repository contains the **Node.js/Express API**. The Next.js client is
+maintained in a separate repository.
 
-## 🚀 Tech Stack
+## Tech Stack
 
-### Frontend
+- Node.js
+- Express
+- TypeScript
+- MongoDB and Mongoose
+- JWT authentication
+- bcrypt
+- Cookie-based access and refresh tokens
+- Cloudinary
+- Nodemailer
+- SSLCommerz
+- Puppeteer Core and Sparticuz Chromium
+- Multer
+- CORS
 
-- **Next.js 15+** (App Router)
-- **TypeScript**
-- **React 19**
-- **Redux Toolkit**
-- **TailwindCSS 4**
-- **Firebase Authentication**
-- **GSAP**
-- **React Hook Form**
-- **Axios**
-- **DND-Kit**
+## Features
 
-### Backend
+### Customer
 
-- **Express**
-- **TypeScript**
-- **MongoDB**
-- **Mongoose**
-- **JWT Authentication**
-- **Puppeteer**
-- **Cloudinary**
-- **Nodemailer**
-- **SSLCommerz**
+- Local and social authentication
+- Account confirmation and password reset
+- Customer profile, billing address, and shipping address management
+- Persistent cart support for guests and logged-in customers
+- Product search, filtering, categories, and product collections
+- Product reviews and helpful votes
+- Order placement, tracking, history, and cancellation
+- Return request creation and invoice access
+- Coupon application
 
-## 🧩 Features
+### Admin
 
-### 🛠️ Admin Features
+- Role-based admin authentication
+- Super admin and demo admin seeding
+- Customer activation, blocking, and deletion
+- Product creation, editing, cloning, and bulk deletion
+- Product collection management
+- Coupon creation, expiration, and deletion
+- Order shipping, delivery, cancellation, and archiving
+- Review approval and moderation
+- Return request approval and rejection
+- Payment history and full or partial refunds
+- Revenue, sales, customer, payment, and order analytics
 
-- Admin dashboard
-- Advanced analytics, including:
-  - Total Revenue
-  - Average Order Total
-  - Total Customers
-  - Total Products Sold
-  - Completed / Cancelled / Returned orders breakdown
-  - Sales Breakdown by Category
-  - Placed vs Cancelled Orders Chart
-  - Payment vs Refund Comparison
-  - Revenue Growth
-  - Customer Growth
-- Payment & Refund Management:
-  - Issue full or partial refunds
-  - View transaction history (payments & refunds)
-- Product Management:
-  - Create new products
-  - Edit existing products
-  - Manage variations
-  - Clone products
-  - Manage product collections on homepage (CMS)
-- Coupon System:
-  - Create & edit coupons
-  - Percentage or flat discount
-  - Expiration date
-  - Usage limits
-- Order Management:
-  - Manage all orders
-  - Update order statuses (Confirmed → Shipped → Delivered → Returned → Cancelled)
-  - Review customer order requests and accept or reject based on admin judgment
+## Architecture
 
-### ✅ Customer Features
+The API uses an Express route-to-controller-to-service structure organized by
+feature module.
 
-- Email & social authentication (Local and Firebase Both)
-- Manage profile information including shipping and billing addresses
-- View all products and categories
-- Filter & search products
-- Detailed product pages with reviews & related products
-- Add to cart & place orders
-- Cancel orders, request returns
-- Write reviews on products
-- Receive email notifications for:
-  - Account confirmation after signup
-  - Order placed
-  - Order shipped
-  - Order delivered
-  - Refunds issued
-- Customer dashboard with:
-  - Order history
-  - Filter & search own orders
-  - Order tracking
-  - Invoice download
-
----
-
-# Client How to run
-
-[Back to top](#-lumora)
-
-## ⚙️ Getting Started
-
-### 1️⃣ Clone the repository
-
-```bash
-git clone https://github.com/Nashiuz-Zaman/lumora-client.git
-cd lumora-client
+```text
+src/
+  app/
+    classes/
+    middlewares/
+    modules/
+    shared/
+  config/
+  types/
+  utils/
+seed/
+env/
+dist/
 ```
 
-### 2️⃣ Install dependencies
+### API Base
 
-```bash
-npm install
+The API is mounted under:
+
+```text
+/api/<API_VERSION>
 ```
 
-### 3️⃣ Set up environment variables
+For example, if `API_VERSION=v1`, the base URL is:
 
-Create `.env.local` in the project root:
-
-```env
-# API Server
-NEXT_PUBLIC_SERVER=https://example-server.com/api/v1
-
-# Firebase Configuration
-NEXT_PUBLIC_FIREBASE_API_KEY=YOUR_OWN_VALUE
-NEXT_PUBLIC_FIREBASE_APP_ID=YOUR_OWN_VALUE
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=YOUR_OWN_VALUE
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=YOUR_OWN_VALUE
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=YOUR_OWN_VALUE
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=YOUR_OWN_VALUE
+```text
+http://localhost:5000/api/v1
 ```
 
----
+The server also exposes:
 
-### 4️⃣ Run the development server
+- `GET /` - Server home page
+- `GET /health` - Health check
 
-```bash
-npm run dev
-```
+### Main API Modules
 
-Open your browser:  
-🔗 **http://localhost:3000**
+- `/categories`
+- `/cloudinary`
+- `/products`
+- `/users`
+- `/customers`
+- `/auth`
+- `/reviews`
+- `/cart`
+- `/orders`
+- `/payments`
+- `/product-collections`
+- `/coupons`
+- `/return-requests`
+- `/analytics`
 
----
+Protected routes use access and refresh authentication cookies and verify
+customer, admin, or super admin roles.
 
-# Server How to run
+## Getting Started
 
-[Back to top](#-lumora)
+### Prerequisites
 
-## ⚙️ Getting Started
+- Node.js 20 or newer
+- npm
+- MongoDB
+- Cloudinary account
+- SMTP email credentials
+- SSLCommerz credentials
 
-### 1️⃣ Clone the repository
+### Install
 
 ```bash
 git clone https://github.com/Nashiuz-Zaman/lumora-server.git
 cd lumora-server
-```
-
-### 2️⃣ Install dependencies
-
-```bash
 npm install
 ```
 
-### 3️⃣ Set up environment variables
+### Environment
 
-Create a `.env` file inside an env folder at project root (root > env > .env) and add the following:
+Create `env/.env` in the project root:
 
 ```env
 # Client URLs
-PROD_CLIENT_DOMAIN=YOUR_OWN_VALUE
-PROD_CLIENT_URL=YOUR_OWN_VALUE
-DEV_CLIENT_DOMAIN=YOUR_OWN_VALUE
-DEV_CLIENT_URL=YOUR_OWN_VALUE
+PROD_CLIENT_DOMAIN=https://example-client-domain.com
+PROD_CLIENT_URL=https://example-client-domain.com
+DEV_CLIENT_DOMAIN=http://localhost:3000
+DEV_CLIENT_URL=http://localhost:3000
 
-# Server Config
-PORT=YOUR_OWN_VALUE
-NODE_ENV=YOUR_OWN_VALUE
+# Server
+PORT=5000
+NODE_ENV=development
 
 # MongoDB
-MONGO_URI=YOUR_OWN_VALUE
+MONGO_URI=mongodb://127.0.0.1:27017/lumora
 
-# JWT Secrets
-ACCESS_TOKEN_SECRET=YOUR_OWN_VALUE
-REFRESH_TOKEN_SECRET=YOUR_OWN_VALUE
-CART_TOKEN_SECRET=YOUR_OWN_VALUE
-
-# SMTP / Email
-SMTP_USER_EMAIL=YOUR_OWN_VALUE
-SMTP_APP_PASSWORD=YOUR_OWN_VALUE
+# JWT secrets
+ACCESS_TOKEN_SECRET=YOUR_ACCESS_TOKEN_SECRET
+REFRESH_TOKEN_SECRET=YOUR_REFRESH_TOKEN_SECRET
+CART_TOKEN_SECRET=YOUR_CART_TOKEN_SECRET
 
 # API
-API_VERSION=YOUR_OWN_VALUE
+API_VERSION=v1
 
-# Admin Credentials
-SUPERADMIN_EMAIL=YOUR_OWN_VALUE
-SUPERADMIN_PASSWORD=YOUR_OWN_VALUE
-DEMOADMIN_EMAIL=YOUR_OWN_VALUE
-DEMOADMIN_PASSWORD=YOUR_OWN_VALUE
+# Admin accounts
+SUPERADMIN_EMAIL=super.admin@example.com
+SUPERADMIN_PASSWORD=YOUR_SUPERADMIN_PASSWORD
+DEMOADMIN_EMAIL=demo.admin@example.com
+DEMOADMIN_PASSWORD=YOUR_DEMO_ADMIN_PASSWORD
+
+# SMTP
+SMTP_USER_EMAIL=YOUR_SMTP_EMAIL
+SMTP_APP_PASSWORD=YOUR_SMTP_APP_PASSWORD
 
 # Cloudinary
-CLOUDINARY_API_KEY=YOUR_OWN_VALUE
-CLOUDINARY_API_SECRET=YOUR_OWN_VALUE
-CLOUDINARY_CLOUD_NAME=YOUR_OWN_VALUE
+CLOUDINARY_CLOUD_NAME=YOUR_CLOUD_NAME
+CLOUDINARY_API_KEY=YOUR_API_KEY
+CLOUDINARY_API_SECRET=YOUR_API_SECRET
 
 # SSLCommerz
-SSL_STORE_ID=YOUR_OWN_VALUE
-SSL_STORE_PASS=YOUR_OWN_VALUE
+SSL_STORE_ID=YOUR_STORE_ID
+SSL_STORE_PASS=YOUR_STORE_PASSWORD
 ```
 
----
-
-### 4️⃣ Run the development server
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
----
+The server uses `http://localhost:5000` by default.
 
-### 💡 Initial Data Seeding
+## Initial Data Seeding
 
-When running in **development**, the **superadmin** and **demo admin** accounts are automatically seeded.
+When `NODE_ENV` is not `production`, server startup automatically creates:
 
-Other initial data, such as **categories, product collections, and backup collections**, need to be seeded manually using the CLI scripts:
+- Customer, admin, and super admin roles
+- The configured super admin account
+- The configured demo admin account
+
+Categories and product collections can be seeded manually:
 
 ```bash
-# Seed categories
 npm run seed:categories
-
-# Seed product collections
 npm run seed:productCollections
-
-# Seed backup product collections
 npm run seed:backupProductCollections
 ```
 
-> ⚠️ **Note:** In production, seeding is not automatic. Only run these scripts intentionally to avoid overwriting live data.
+To run all three seed scripts:
 
----
+```bash
+npm run seed:all
+```
 
-### 🏗️ Build and Run Production
+Only run seed scripts intentionally. Production startup does not run the
+automatic admin seed.
+
+## Available Scripts
+
+```bash
+npm run dev                        # Start the development server with watch mode
+npm run check-code                 # Run TypeScript type checking
+npm run build                      # Create the dist folder
+npm start                          # Run the compiled production server
+npm run seed:categories            # Seed categories
+npm run seed:productCollections    # Seed product collections
+npm run seed:backupProductCollections
+npm run seed:all                   # Run all seed scripts
+```
+
+## Production Build
 
 ```bash
 npm run build
 npm start
 ```
 
----
+Set `NODE_ENV=production` and provide production client URLs and service
+credentials in `env/.env` when deploying.
 
-## 🧩 Notes
+## Notes
 
-- Firebase handles **Google logins**.
-- Ensure your `.env.local` is properly configured before running the app.
-- Make sure MongoDB is running and accessible from your connection string.
-- Configure your `.env` file carefully before deployment.
-- Uses **module-alias** for clean imports (e.g. `@app`, `@utils`, etc.).
+- MongoDB must be accessible before the server starts.
+- CORS allows the production client URL, the configured deployment URL, and
+  SSLCommerz callback origins. Localhost is also allowed outside production.
+- Authentication is stored in HTTP cookies.
+- Runtime code uses TypeScript path aliases such as `@app`, `@config`, and
+  `@utils`, resolved during the build by `tsc-alias`.
+- Global errors include stack details in development and hide non-operational
+  error details in production.
+- The repository includes a Vercel configuration for deployment-related cache
+  headers.
 
----
-
-## 💻 Author
+## Author
 
 Developed by **Nashiuz Zaman**
 
-[Back to top](#lumora)
+## License
+
+This project is licensed under the [MIT License](LICENSE).
